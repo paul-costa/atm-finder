@@ -11,18 +11,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Bankomaten in Österreich</title>
   <meta name="description" content="Alle Bankomaten einer Gemeinde, eines Bezirks oder Bundeslands in Österreich aus OpenStreetMap, als Karte und Download (CSV, GeoJSON, KML).">
-  <meta name="color-scheme" content="dark">
-  <meta name="theme-color" content="#0b0b0c">
-  <!-- Same fonts as costapaul.com -->
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#16130f" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#fff8f4" media="(prefers-color-scheme: light)">
+  <script src="theme.js"></script>
+  <!-- Look of the costa design system, like costapaul.com: Outfit at weight 300 -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500&family=Roboto+Mono:wght@400;500&display=swap">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232a6f97'/%3E%3Ctext x='16' y='22' font-size='18' text-anchor='middle' fill='white' font-family='sans-serif'%3E€%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23e9c08c'/%3E%3Ctext x='16' y='22' font-size='18' text-anchor='middle' fill='%23442b05' font-family='sans-serif'%3E€%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="costa-tokens.css">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <!-- Look and feel of costapaul.com: dark tiles, Roboto + Roboto Mono -->
   <header class="bar">
     <a class="brand" href="/">atm-finder<span class="tld">.costapaul.com</span></a>
     <!-- One button: a click switches the language, the highlight follows <html lang> (style.css) -->
@@ -30,8 +32,7 @@
   </header>
 
   <main>
-    <section class="tile hero">
-      <span class="cmd">$ atm-finder</span>
+    <section class="hero">
       <h1><span data-i18n="title">Bankomaten in Österreich</span></h1>
       <p class="tagline" data-i18n="tagline"></p>
     </section>

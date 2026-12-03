@@ -55,12 +55,12 @@
       const labels = JSON.parse(labelsText || "{}");
       const boundary = JSON.parse(boundaryText || "null");
       if (boundary && boundary.geometry) {
-        this.boundaryLayer = L.geoJSON(boundary, { style: { color: "#4ade80", weight: 2, fillOpacity: 0.05 } }).addTo(this.map);
+        this.boundaryLayer = L.geoJSON(boundary, { style: boundaryStyle }).addTo(this.map);
       }
       const atms = JSON.parse(atmsText || '{"type":"FeatureCollection","features":[]}');
       this.atmLayer = L.geoJSON(atms, {
         pointToLayer: (feature, latlng) =>
-          L.circleMarker(latlng, { radius: 6, color: "#0b0b0c", weight: 1.5, fillColor: "#4ade80", fillOpacity: 0.9 }),
+          L.circleMarker(latlng, markerStyle()),
         onEachFeature: (feature, layer) => layer.bindPopup(popupHtml(feature.properties, labels)),
       }).addTo(this.map);
       // The map container was hidden when the map was created, so Leaflet measured it as
@@ -70,6 +70,22 @@
       if (bounds.isValid()) this.map.fitBounds(bounds, { padding: [16, 16] });
     },
   };
+
+  // Boundary and markers in the costa accent of the current theme (theme.js sends "costa-theme" when it changes)
+  function token(name) {
+    return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  }
+  function boundaryStyle() {
+    return { color: token("--accent"), weight: 2, fillOpacity: 0.06 };
+  }
+  function markerStyle() {
+    return { radius: 6, color: token("--bg"), weight: 1.5, fillColor: token("--accent"), fillOpacity: 0.9 };
+  }
+  window.addEventListener("costa-theme", () => {
+    const view = window.atmMap;
+    if (view && view.boundaryLayer) view.boundaryLayer.setStyle(boundaryStyle());
+    if (view && view.atmLayer) view.atmLayer.eachLayer((layer) => layer.setStyle(markerStyle()));
+  });
 
   // Offer `text` as a file download by clicking an invisible link to a blob URL.
   window.atmDownload = function (fileName, mimeType, text) {
