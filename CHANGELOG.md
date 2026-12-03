@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Website: the look of the costa design system, like costapaul.com: Outfit at weight 300, warm
+  brown neutrals with one sand accent, round cards and pill buttons, the language switch as a
+  segmented control; dark and light follow the system (`theme.js`), the map's boundary and
+  markers in the accent. All changed static files get a content hash in their address.
 - Website: the language button shows both languages (Deutsch and English) with the active one
   highlighted; the header reads `atm-finder.costapaul.com` without the `~/`.
 - Creating Google Maps lists is limited per visitor on top of the global lock: one list per
